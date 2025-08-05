@@ -1,0 +1,182 @@
+Ai-Therapist/
+├── README.md
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+│
+├── backend/
+│   ├── app/
+│   │   ├── __init__.py                 # Application factory
+│   │   ├── config.py                   # Configuration management
+│   │   ├── extensions.py               # Flask extensions initialization
+│   │   │
+│   │   ├── api/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth/                   # Authentication endpoints
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── routes.py
+│   │   │   │   └── utils.py
+│   │   │   ├── chat/                   # AI conversation endpoints
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── routes.py
+│   │   │   │   └── ai_engine.py
+│   │   │   ├── mood/                   # Mood tracking endpoints
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── routes.py
+│   │   │   │   └── analytics.py
+│   │   │   ├── therapy/                # CBT/DBT content endpoints
+│   │   │   │   ├── __init__.py
+│   │   │   │   ├── routes.py
+│   │   │   │   └── content_engine.py
+│   │   │   └── admin/                  # Admin panel endpoints
+│   │   │       ├── __init__.py
+│   │   │       └── routes.py
+│   │   │
+│   │   ├── models/
+│   │   │   ├── __init__.py
+│   │   │   ├── user.py                 # User model
+│   │   │   ├── session.py              # Therapy session model
+│   │   │   ├── mood.py                 # Mood tracking model
+│   │   │   ├── conversation.py         # Chat history model
+│   │   │   └── content.py              # Therapeutic content model
+│   │   │
+│   │   ├── services/
+│   │   │   ├── __init__.py
+│   │   │   ├── ai_service.py           # AI conversation logic
+│   │   │   ├── emotion_service.py      # Emotion recognition
+│   │   │   ├── mood_service.py         # Mood analysis
+│   │   │   ├── prediction_service.py   # Predictive analytics
+│   │   │   ├── privacy_service.py      # Blockchain/encryption
+│   │   │   └── notification_service.py # Push notifications
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── __init__.py
+│   │   │   ├── decorators.py           # Custom decorators
+│   │   │   ├── validators.py           # Input validation
+│   │   │   ├── helpers.py              # Utility functions
+│   │   │   └── constants.py            # App constants
+│   │   │
+│   │   └── static/
+│   │       ├── uploads/                # File uploads
+│   │       └── content/                # Static therapeutic content
+│   │
+│   ├── migrations/                     # Database migrations
+│   ├── tests/
+│   │   ├── __init__.py
+│   │   ├── conftest.py                 # Test configuration
+│   │   ├── test_auth.py               # Authentication tests
+│   │   ├── test_chat.py               # Chat functionality tests
+│   │   ├── test_mood.py               # Mood tracking tests
+│   │   └── test_services.py           # Service layer tests
+│   │
+│   ├── scripts/
+│   │   ├── init_db.py                 # Database initialization
+│   │   ├── seed_data.py               # Test data seeding
+│   │   └── backup_db.py               # Database backup
+│   │
+│   └── run.py                         # Application entry point
+│
+├── frontend/
+│   ├── public/
+│   │   ├── index.html
+│   │   ├── manifest.json
+│   │   └── favicon.ico
+│   │
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── common/                # Reusable components
+│   │   │   │   ├── Header.js
+│   │   │   │   ├── Footer.js
+│   │   │   │   ├── Loading.js
+│   │   │   │   └── ErrorBoundary.js
+│   │   │   ├── auth/                  # Authentication components
+│   │   │   │   ├── Login.js
+│   │   │   │   ├── Register.js
+│   │   │   │   └── Profile.js
+│   │   │   ├── chat/                  # Chat interface components
+│   │   │   │   ├── ChatInterface.js
+│   │   │   │   ├── MessageBubble.js
+│   │   │   │   └── VoiceInput.js
+│   │   │   ├── mood/                  # Mood tracking components
+│   │   │   │   ├── MoodTracker.js
+│   │   │   │   ├── MoodChart.js
+│   │   │   │   └── MoodHistory.js
+│   │   │   └── therapy/               # Therapy content components
+│   │   │       ├── ExerciseList.js
+│   │   │       ├── CBTWorksheet.js
+│   │   │       └── MeditationPlayer.js
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── Home.js
+│   │   │   ├── Dashboard.js
+│   │   │   ├── Chat.js
+│   │   │   ├── MoodTracking.js
+│   │   │   ├── TherapyContent.js
+│   │   │   └── Settings.js
+│   │   │
+│   │   ├── services/
+│   │   │   ├── api.js                 # API communication
+│   │   │   ├── auth.js                # Authentication service
+│   │   │   ├── websocket.js           # Real-time communication
+│   │   │   └── storage.js             # Local storage management
+│   │   │
+│   │   ├── store/                     # State management (Redux/Context)
+│   │   │   ├── index.js
+│   │   │   ├── authSlice.js
+│   │   │   ├── chatSlice.js
+│   │   │   └── moodSlice.js
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── constants.js
+│   │   │   ├── helpers.js
+│   │   │   └── validators.js
+│   │   │
+│   │   ├── styles/
+│   │   │   ├── globals.css
+│   │   │   ├── components/
+│   │   │   └── themes/
+│   │   │
+│   │   ├── App.js
+│   │   └── index.js
+│   │
+│   ├── package.json
+│   └── package-lock.json
+│
+├── mobile/                            # React Native mobile app
+│   ├── android/
+│   ├── ios/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── screens/
+│   │   ├── navigation/
+│   │   ├── services/
+│   │   └── utils/
+│   ├── package.json
+│   └── app.json
+│
+├── docs/
+│   ├── api/                          # API documentation
+│   │   ├── authentication.md
+│   │   ├── chat.md
+│   │   ├── mood-tracking.md
+│   │   └── therapy-content.md
+│   ├── architecture.md               # System architecture
+│   ├── deployment.md                 # Deployment guide
+│   ├── privacy.md                    # Privacy policy
+│   └── contributing.md               # Contribution guidelines
+│
+├── infrastructure/
+│   ├── docker/
+│   │   ├── Dockerfile.backend
+│   │   ├── Dockerfile.frontend
+│   │   └── nginx.conf
+│   ├── kubernetes/                   # K8s deployment configs
+│   ├── terraform/                    # Infrastructure as code
+│   └── monitoring/                   # Monitoring configs
+│
+└── scripts/
+    ├── setup.sh                      # Initial project setup
+    ├── deploy.sh                     # Deployment script
+    ├── backup.sh                     # Database backup
+    └── test.sh                       # Test runner
